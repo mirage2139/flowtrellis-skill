@@ -1,6 +1,6 @@
 # FlowTrellis Agent Skill
 
-Run local static analysis on a Python repository and get findings with file locations and confidence. The skill can look for candidate unused code, complex code paths, and import cycles without importing or executing the application being reviewed. It is an instruction file, not a second copy of the analyzer.
+Run local static analysis on a Python repository and get findings with file locations and confidence. The skill guides agents to run a deterministic check after editing, fix confirmed issues, and verify again. The analyzer can flag candidate unused code, complex code paths, and import cycles without importing or executing the application being reviewed. It is an instruction file, not a second copy of the analyzer.
 
 ## 1. Install FlowTrellis
 
@@ -11,7 +11,7 @@ The skill needs the **FlowTrellis CLI** (Python 3.11+) in the environment where 
 python -m pip install ./flowtrellis-0.1.0a1-py3-none-any.whl
 
 # Or install from the matching upstream Git commit (requires Git and network access):
-python -m pip install "flowtrellis @ git+https://github.com/mirage2139/DeadCode.git@d3e94afcf6b9c33002d1c4e58341e8d2032f8f91"
+python -m pip install "flowtrellis @ git+https://github.com/mirage2139/FlowTrellis.git@f5e52216152619f3e712b5f667da64e6de2d70a7"
 
 flowtrellis --version
 ```
@@ -32,17 +32,17 @@ Use the already installed copy or review differences before replacing a same-nam
 
 The standalone folder was discovered by Codex CLI in a clean test project. Claude Code paths follow its documentation; Claude Code execution and other clients were not tested. Chat-only environments with no local shell or no access to the target repository cannot run the analyzer.
 
-## 3. Try a read-only scan
+## 3. Run the write-check-fix loop
 
 ```sh
-flowtrellis code . --offline --format json
-flowtrellis architecture . --offline --format json
+flowtrellis verify . --scope code --changed HEAD
+flowtrellis verify .
 ```
 
-Choose scope before scanning. Findings are candidates, not proof of dead code. An incomplete report is not a clean result. The offline examples do not require a provider account or API key. The skill does not change application files or enable source excerpts by default.
+Check after editing, confirm each finding at its code location, fix only changes you are authorized to make, then repeat the same command. Findings are candidates, not proof of dead code. An incomplete report is not a clean result. The offline examples do not require a provider account or API key. The skill does not change application files or enable source excerpts by default.
 
 ## Source and license
 
-This repository mirrors the skill bundled with [FlowTrellis 0.1.0a1](https://github.com/mirage2139/DeadCode/tree/d3e94afcf6b9c33002d1c4e58341e8d2032f8f91/src/flowtrellis/skills/flowtrellis). To update the mirror, copy `SKILL.md` unchanged from the selected upstream revision, update the pinned install command and [NOTICE](NOTICE), and verify discovery and a small offline scan again.
+This repository mirrors the skill bundled with [FlowTrellis 0.1.0a1](https://github.com/mirage2139/FlowTrellis/tree/f5e52216152619f3e712b5f667da64e6de2d70a7/src/flowtrellis/skills/flowtrellis). To update the mirror, copy `SKILL.md` unchanged from the selected upstream revision, update the pinned install command and [NOTICE](NOTICE), and verify discovery and a small offline scan again.
 
 Licensed under [Apache-2.0](LICENSE).
