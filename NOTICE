@@ -1,0 +1,11 @@
+FlowTrellis Agent Skill
+
+Source and attribution:
+FlowTrellis (upstream repository: mirage2139/DeadCode)
+https://github.com/mirage2139/DeadCode
+Upstream revision: d3e94afcf6b9c33002d1c4e58341e8d2032f8f91
+Upstream file: src/flowtrellis/skills/flowtrellis/SKILL.md
+This repository redistributes that skill unchanged under Apache-2.0.
+
+The FlowTrellis Python package is maintained and distributed separately.
+Its third-party code and notices are not part of this standalone skill.
